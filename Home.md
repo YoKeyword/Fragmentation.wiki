@@ -18,8 +18,11 @@
 ### 如何从0.7之前的版本迁移？
 * SupportFragment的`onCreateFragmentAnimation()`改名为`onCreateFragmentAnimator()`，和SupportActivity保持一致;
 
-* 所有的Activity装载根Fragment的代码，请由`start()`更改为`loadRootFragment(int containerId, SupportFragment rootFragment)`，移除了`@Override
-    public int setContainerId() {
-        return R.id.fl_container;
-    }
-`，containerId移至`loadRootFragment()`中。
+* 所有的Activity装载根Fragment的代码，请由`start()`更改为`loadRootFragment(int containerId, SupportFragment rootFragment)`，移除了
+````java
+@Override
+public int setContainerId() {
+    return R.id.fl_container;
+}
+````
+，containerId移至`loadRootFragment()`中。
