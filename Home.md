@@ -9,6 +9,8 @@
 
 * **支持同级Fragment的处理**－ 添加`loadMultipleRootFragment(R.id.fl_container, int showPosition, SupportFragment... fragments)`方法,支持类似微信、QQ主页的Fragment形式，即show、hide形式，并且即使发生页面被强杀的情况，在恢复后库也会帮你恢复到离开前的那个Fragment，相关使用方法见这里[使用场景－ 同级Fragment的使用(类微信主页)](https://github.com/YoKeyword/Fragmentation/wiki/6.-%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF%EF%BC%8D-%E5%90%8C%E7%BA%A7Fragment%E7%9A%84%E4%BD%BF%E7%94%A8(%E7%B1%BB%E5%BE%AE%E4%BF%A1%E4%B8%BB%E9%A1%B5))，也可见新Demo中的MainActivity。
 
+* **新的Demo**- 添加一个仿新版知乎的新Demo，展示复杂嵌套Fragment的交互场景，强烈推荐查看。
+
 * **实验性支持SharedElement－Material过渡动画**－ 现在通过SupportFragment的`startWithSharedElement()`以及`startForResultWithSharedElement()`可以使用Material过渡动画，因为SharedElement仅良好支持replace(),而库中启动Fragment基本都是add()，所以目前该动画在进栈时是正常的，出栈则使用正常的动画；后续继续维护...
 
 * **修复BUG**－ 
