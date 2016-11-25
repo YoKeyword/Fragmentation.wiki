@@ -26,7 +26,8 @@
                 .setTag(tag)
                 // .setLaunchMode(SINGLETASK).withPop(true).forResult(1).addSharedElement(xx)
                 .commitAllowingStateLoss()/ commit() / commitImmediate();
- start(supportFragment); // 接着执行start()
+// 接着执行start()
+ start(supportFragment);
 ````
 在你start()或startXX()之前，你可以调用fragment的`transaction()`方法，该方法可以允许你设置需要start的Fragment事务条件。
 
