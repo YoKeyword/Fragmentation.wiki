@@ -24,7 +24,7 @@
 ````java
  supportFragment.transaction()
                 .setTag(tag)
-                // .setLaunchMode(SINGLETASK)  .withPop()等等
+                // .setLaunchMode(SINGLETASK).withPop(true).forResult(1).addSharedElement(xx)
                 .commitAllowingStateLoss();
  start(supportFragment);
 ````
