@@ -38,13 +38,23 @@
 
 * **设定start时的commit模式**，比如使用｀commitAllowingStateLoss()｀或者 异步变同步的`commitImmediate()`。
 
+### 4、FragmentLifecycleCallbacks
+给SupportActivity提供了类似Application的`registerActivityLifecycleCallbacks(ActivityLifecycleCallbacks callback)`:
+````java
+registerFragmentLifecycleCallbacks(FragmentLifecycleCallbacks callback){}
+````
+
+该方法可以监控Activity下所有Fragment的生命周期（包括support生命周期  onSupportVisible()等等）。
+
+
 ## 一些小改动
 
 1、修正了`setFragmentResult(bundle)`的拼写错误问题。（原：setFra**mg**entResult）；
 
 2、`isSupportHidden()`方法不再暴露给外部使用，懒加载请直接用`onLazyInitView(Bundle saveInstanceState)`；
 
-3、SupportActivity的`onBackPressed()`标记为final，不可被继承，但是可以调用，请使用`onBackPressedSupport()`代替。
+3、SupportActivity的`onBackPressed()`标记为final，不可被继承，但是可以调用，请使用`onBackPressedSupport()`代替；
 
+4、添加了只有一个参数的showHideFragment(SupportFragment showFragment)，库内部会帮你隐藏上一个Fragment。
 ****
 [0.7X版本介绍看这里](https://github.com/YoKeyword/Fragmentation/wiki/8%E3%80%81%E5%8E%86%E5%8F%B2%E7%89%88%E6%9C%AC%E4%BB%8B%E7%BB%8D)
