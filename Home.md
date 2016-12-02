@@ -17,7 +17,7 @@
 
 **`onLazyInitView()｀的懒加载同时包括了 同级Fragment的懒加载情况 以及 ViewPager下的懒加载情况。**
 
-> PS：`onLazyInitView()`，`onSupportVisible()`等都是View安全的方法，即：在调用时可以确保`onViewCreated()`已经被调用。
+> PS：`onLazyInitView()`，`onSupportVisible()`等都是View安全的方法，即：在调用时可以确保`onCreateView()`已经被调用。
 
 ### 3、transaction()
 现在提供了：
