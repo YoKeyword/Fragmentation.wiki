@@ -3,7 +3,7 @@
 
 # 新版本0.8有什么重要变化？
 ### 1、现在库中事务默认以`commitAllowingStateLoss()`方式提交
-该项改变主要为了避免在一些特殊情况下导致的异常：`Can not perform this action after onSaveInstanceState!`；
+该项改变主要为了避免特殊不可控的情况下抛出的异常：`Can not perform this action after onSaveInstanceState!`；
 提升线上版本的稳定性，“捕捉”并警告该异常，避免Crash。
 
 ### 2、onSupportVisible(), onSupportInvisible()
