@@ -2,8 +2,11 @@
 欢迎发邮件或者提issue。
 
 # 新版本0.8有什么重要变化？
+### 1、现在库中事务默认以`commitAllowingStateLoss()`方式提交
+该项改变主要为了避免在一些特殊情况下导致的异常：`Can not perform this action after onSaveInstanceState!`；
+提升线上版本的稳定性，“捕捉”并警告该异常，避免Crash。
 
-### 1、onSupportVisible(), onSupportInvisible()
+### 2、onSupportVisible(), onSupportInvisible()
 
 这2个方法会在Fragment**可见**时回调，即：只要该Fragment对用户可见时，即会被调用，**包括嵌套的子Fragment**。
 
@@ -11,7 +14,7 @@
 
 > 我相信这2个方法在单AC多FG等嵌套较多的结构上，开发过程会方便很多！
 
-### 2、onLazyInitView(Bundle saveInstanceState)
+### 3、onLazyInitView(Bundle saveInstanceState)
 
 终于提供自有的懒加载方法了！ 该方法会在 Fragment第一次对用户可见时回调（即第一次`onSupportVisible()`被回调时）。
 
@@ -19,7 +22,7 @@
 
 > PS：`onLazyInitView()`，`onSupportVisible()`等都是View安全的方法，即：在调用时可以确保`onCreateView()`已经被调用。
 
-### 3、transaction()
+### 4、transaction()
 现在提供了：
 ````java
  supportFragment.transaction()
@@ -36,9 +39,7 @@
 
 * 设置launchMode，设置是否同时关闭当前Fragment，设置SharedElement效果等等，完全可以用`transaction()+start()`来实现之前的各种startXX()了，甚至可以做的事情更多；
 
-* **设定start时的commit模式**，比如使用｀commitAllowingStateLoss()｀或者 异步变同步的`commitImmediate()`。
-
-### 4、FragmentLifecycleCallbacks
+### 5、FragmentLifecycleCallbacks
 给SupportActivity提供了类似Application的`registerActivityLifecycleCallbacks(ActivityLifecycleCallbacks callback)`:
 ````java
 registerFragmentLifecycleCallbacks(FragmentLifecycleCallbacks callback){}
