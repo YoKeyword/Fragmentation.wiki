@@ -1,6 +1,16 @@
 ### Fragmentation在使用过程中有问题？
 欢迎发邮件或者提issue。
 
+# 新版本0.9有什么重要变化？
+### 1、更强的兼容性，Fix已知BUG
+* 解决多点触控问题
+* 25.1.0＋的v4包，Fragment的一些机制改变了，0.9进行了`startWithPop()`,`onEnterAnimationEnd()`兼容
+* `onFragmentResult()`现在在任何情况都可以被正确触发了
+* Fix `startWithPop()`可能导致内存泄漏的问题
+
+### 2、完善了SharedElement
+官方在25.1.0+的v4包对`add`方式加载Fragment的SharedElement做了兼容，所以趁此机会对SharedElement进行了近一步的兼容，现在如果你使用25.1.0+的v4包，SharedElement在5.0+的设备可以完美工作啦！
+
 # 新版本0.8有什么重要变化？
 ### 1、现在库中事务默认以`commitAllowingStateLoss()`方式提交
 该项改变主要为了避免特殊不可控的情况下抛出的异常：`Can not perform this action after onSaveInstanceState!`；
@@ -27,8 +37,8 @@
 ````java
  supportFragment.transaction()
                 .setTag(tag)
-                // .setLaunchMode(SINGLETASK).withPop(true).forResult(1).addSharedElement(xx)
-                .commitAllowingStateLoss()/ commit() / commitImmediate();
+                //.addSharedElement(xx).setLaunchMode(SINGLETASK).withPop(true).forResult(1)
+                .commit();
 // 接着执行start()
  start(supportFragment);
 ````
