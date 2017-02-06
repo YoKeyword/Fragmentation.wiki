@@ -1,6 +1,19 @@
 ### Fragmentation在使用过程中有问题？
 欢迎发邮件或者提issue。
 
+# 新版本0.10有什么重要变化？
+### 1、添加可全局配置的Fragmentaion Builder类
+
+* 提供方便打开栈视图Dialog的方法：
+
+ * bubble: 显示悬浮球，可点击唤出栈视图Dialog，可自由拖拽
+ * shake: 摇一摇唤出栈视图Dialog
+ * none: 默认不显示栈视图Dialog
+* 根据是否是Debug环境，方便区别处理异常（"Can not perform this action after onSaveInstanceState!"）
+
+### 2、兼容官方25.1.1在同时加载多Fragment时导致事务队列阻塞的BUG
+
+
 # 新版本0.9有什么重要变化？
 ### 1、更强的兼容性，Fix已知BUG
 * 解决多点触控问题
