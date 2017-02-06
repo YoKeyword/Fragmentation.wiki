@@ -11,7 +11,7 @@
  * none: 默认不显示栈视图Dialog
 * 根据是否是Debug环境，方便区别处理异常（"Can not perform this action after onSaveInstanceState!"）
 
-### 2、兼容官方25.1.1在同时加载多Fragment时导致事务队列阻塞的BUG
+### 2、Fix v4-25.1.1在同时加载多Fragment时导致事务队列阻塞的BUG
 
 
 # 新版本0.9有什么重要变化？
