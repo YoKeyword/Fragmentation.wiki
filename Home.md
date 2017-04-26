@@ -11,8 +11,12 @@
  * none: 默认不显示栈视图Dialog
 * 根据是否是Debug环境，方便区别处理异常（"Can not perform this action after onSaveInstanceState!"）
 
-### 2、Fix v4-25.1.1在同时加载多Fragment时导致事务队列阻塞的BUG
-
+### 2、Fix与调整
+* Fix v4-25.1.1在同时加载多Fragment时导致事务队列阻塞的BUG
+* Fix `popToChild(fg,boolean,Runnable)`层级错误问题
+* 移除Fragment中`view.setClickable(true)`的代码，避免穿透问题 见[#249](https://github.com/YoKeyword/Fragmentation/issues/249)
+* 解决官方ViewPager中Fragment嵌套时，父Fragment出栈动画时，子Fragment空白问题
+* `onSupportVisible()`调整为在`onLazyInitView()`后触发
 
 # 新版本0.9有什么重要变化？
 ### 1、更强的兼容性，Fix已知BUG
