@@ -1,92 +1,47 @@
 ### Fragmentation在使用过程中有问题？
 欢迎发邮件或者提issue。
 
-# 新版本0.10有什么重要变化？
-### 1、添加可全局配置的Fragmentaion Builder类
+# 新版本1.0有什么重要变化？
 
-* 提供方便打开栈视图Dialog的方法：
+### 1、特性
+* 不需要强制继承`SupportActivity/SupportFragment`了，可以通过`implements ISupportActivity/Fragment` ＋ `Delegate`形式自己实现`自定义SupportActivity/Fragment` (可参考Demo中的`MySupportActivity/Fragment`)
 
- * bubble: 显示悬浮球，可点击唤出栈视图Dialog，可自由拖拽
- * shake: 摇一摇唤出栈视图Dialog
- * none: 默认不显示栈视图Dialog
-* 根据是否是Debug环境，方便区别处理异常（"Can not perform this action after onSaveInstanceState!"）
+* 可以通过`setFragmentAnimator()`动态改变Fragment的动画了
 
-### 2、Fix与调整
-* Fix v4-25.1.1在同时加载多Fragment时导致事务队列阻塞的BUG
+* 支持`popTo()`下的动画
 
-v0.10.3:
-* Fix `popToChild(fg,boolean,Runnable)`层级错误问题
+* 更好的支持处理自定义tag、添加SharedElements、不加入回退栈情况下的相关事务
 
-v0.10.4:
-* 移除Fragment中`view.setClickable(true)`的代码，避免穿透问题 见[#249](https://github.com/YoKeyword/Fragmentation/issues/249)
-* 解决官方ViewPager中Fragment嵌套时，父Fragment出栈动画时，子Fragment空白问题
-* `onSupportVisible()`调整为在`onLazyInitView()`后触发
+* 进一步兼容多点触控、高频事务，优化过度绘制问题
 
-# 新版本0.9有什么重要变化？
-### 1、更强的兼容性，Fix已知BUG
-* 解决多点触控问题
-* 25.1.0＋的v4包，Fragment的一些机制改变了，0.9进行了`startWithPop()`,`onEnterAnimationEnd()`兼容
-* `onFragmentResult()`现在在任何情况都可以被正确触发了
-* Fix `startWithPop()`可能导致内存泄漏的问题
+### 2、移除
 
-### 2、完善了SharedElement
-官方在25.1.0+的v4包对`add`方式加载Fragment的SharedElement做了兼容，所以趁此机会对SharedElement进行了近一步的兼容，现在如果你使用25.1.0+的v4包，SharedElement在5.0+的设备可以完美工作啦！
+* 移除库中的`FragmentLifecycleCallbacks`（自support-25.1.0开始，官方新增了`FragmentLifecycleCallbacks`）
 
-# 新版本0.8有什么重要变化？
-### 1、现在库中事务默认以`commitAllowingStateLoss()`方式提交
-该项改变主要为了避免特殊不可控的情况下抛出的异常：`Can not perform this action after onSaveInstanceState!`；
-提升线上版本的稳定性，“捕捉”并警告该异常，避免Crash。
+* 移除`replaceLoadRootFragment()`，统一使用`loadRootFragment()`
 
-### 2、onSupportVisible(), onSupportInvisible()
+* 移除`enqueueAction()`
 
-这2个方法会在Fragment**可见**时回调，即：只要该Fragment对用户可见时，即会被调用，**包括嵌套的子Fragment**。
+### 3、新增
 
-> 比如A内有个子FragmentB，B通过A `startFragment(C)` （此时A和C是同级Fragment），当你`pop(C)`时，**A和B的`onSupportVisible()`都会被回调**。
+* 新增`SupportHelper`类，该类可以帮助获取栈内Fragment的相关信息等等
 
-> 我相信这2个方法在单AC多FG等嵌套较多的结构上，开发过程会方便很多！
+* 增加`extraTransaction()`处理自定义tag、添加SharedElements、不加入回退栈的相关事务（替代原`transaction()`）
 
-### 3、onLazyInitView(Bundle saveInstanceState)
+* 新增`setFragmentAnimator()`动态改变Fragment动画
 
-终于提供自有的懒加载方法了！ 该方法会在 Fragment第一次对用户可见时回调（即第一次`onSupportVisible()`被回调时）。
+* 新增`loadRootFragment(containerId, fragment, addToBack, allowEnterAnim)`,addToback指定是否加入回退栈(默认true)，allowEnterAnim指定是否允许入场动画(默认false)
 
-**`onLazyInitView()｀的懒加载同时包括了 同级Fragment的懒加载情况 以及 ViewPager下的懒加载情况。**
-
-> PS：`onLazyInitView()`，`onSupportVisible()`等都是View安全的方法，即：在调用时可以确保`onCreateView()`已经被调用。
-
-### 4、transaction()
-现在提供了：
-````java
- supportFragment.transaction()
-                .setTag(tag)
-                //.addSharedElement(xx).setLaunchMode(SINGLETASK).withPop(true).forResult(1)
-                .commit();
-// 接着执行start()
- start(supportFragment);
-````
-在你start()或startXX()之前，你可以调用fragment的`transaction()`方法，该方法可以允许你设置需要start的Fragment事务条件。
-
-例如：
-* **自定义一个Tag**
-
-* 设置launchMode，设置是否同时关闭当前Fragment，设置SharedElement效果等等，完全可以用`transaction()+start()`来实现之前的各种startXX()了，甚至可以做的事情更多；
-
-### 5、FragmentLifecycleCallbacks
-给SupportActivity提供了类似Application的`registerActivityLifecycleCallbacks(ActivityLifecycleCallbacks callback)`:
-````java
-registerFragmentLifecycleCallbacks(FragmentLifecycleCallbacks callback){}
-````
-
-该方法可以监控Activity下所有Fragment的生命周期（包括support生命周期  onSupportVisible()等等）。
+* 新增`popTo(f, includeF, afterRunnable, popAnim)`, popAnim：指定出栈时的动画
 
 
-## 一些小改动
+### 4、Fix:
 
-1、修正了`setFragmentResult(bundle)`的拼写错误问题。（原：setFra**mg**entResult）；
+* 兼容support-25.4.0
 
-2、`isSupportHidden()`方法不再暴露给外部使用，懒加载请直接用`onLazyInitView(Bundle saveInstanceState)`；
+* 通过`replaceFragment()`加载的Fragment生命周期可以正确触发了
 
-3、SupportActivity的`onBackPressed()`标记为final，不可被继承，但是可以调用，请使用`onBackPressedSupport()`代替；
+### 5、注意事项：
+使用1.0后，在`onCreateView()`中加载Fragment的事务（比如`start()`,`loadRootFragment()`），请迁移到`onViewCreated()`,`onActivityCreated()`中
 
-4、添加了只有一个参数的showHideFragment(SupportFragment showFragment)，库内部会帮你隐藏上一个Fragment。
-****
-[0.7X版本介绍看这里](https://github.com/YoKeyword/Fragmentation/wiki/8%E3%80%81%E5%8E%86%E5%8F%B2%E7%89%88%E6%9C%AC%E4%BB%8B%E7%BB%8D)
+[历史版本介绍看这里](https://github.com/YoKeyword/Fragmentation/wiki/8%E3%80%81%E5%8E%86%E5%8F%B2%E7%89%88%E6%9C%AC%E4%BB%8B%E7%BB%8D)
