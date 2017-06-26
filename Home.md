@@ -42,6 +42,6 @@
 * 通过`replaceFragment()`加载的Fragment生命周期可以正确触发了
 
 ### 5、注意事项：
-使用1.0后，在`onCreateView()`中加载Fragment的事务（比如`start()`,`loadRootFragment()`），请迁移到`onViewCreated()`,`onActivityCreated()`中
+使用1.0后，在`onCreateView()`中加载Fragment的事务（比如`start()`,`loadRootFragment()`），请迁移到`onViewCreated()`或者`onActivityCreated()`中
 
 [历史版本介绍看这里](https://github.com/YoKeyword/Fragmentation/wiki/8%E3%80%81%E5%8E%86%E5%8F%B2%E7%89%88%E6%9C%AC%E4%BB%8B%E7%BB%8D)
