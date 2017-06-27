@@ -20,8 +20,6 @@
 
 * 移除`replaceLoadRootFragment()`，统一使用`loadRootFragment()`
 
-* 移除`enqueueAction()`
-
 ### 3、新增
 
 * 新增`SupportHelper`类，该类可以帮助获取栈内Fragment的相关信息等等
