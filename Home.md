@@ -4,7 +4,7 @@
 # 新版本1.0有什么重要变化？
 
 ### 1、特性
-* 不需要强制继承`SupportActivity/SupportFragment`了，可以通过`implements ISupportActivity/Fragment` ＋ `Delegate`形式自己实现`自定义SupportActivity/Fragment` (可参考Demo中的`MySupportActivity/Fragment`)
+* 不需要强制继承`SupportActivity/SupportFragment`了，可以通过`implements ISupportActivity/Fragment` ＋ `Delegate`形式自己实现`自定义SupportActivity/Fragment` (可拷贝`SupportActivity/Fragment`到自己的Support里)
 
 * 可以通过`setFragmentAnimator()`动态改变Fragment的动画了
 
