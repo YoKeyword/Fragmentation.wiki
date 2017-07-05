@@ -42,4 +42,10 @@
 ### 5、注意事项：
 使用1.0后，在`onCreate()`,`onCreateView()`中加载Fragment的事务（比如`loadRootFragment()`），请迁移到`onViewCreated()`或者`onActivityCreated()`中, 对于Fragment中执行`start()`，如果你需要在`onCreateXX()`创建类生命周期内执行，请放到`enquequeAction()`里执行
 
+### 混淆： 
+**v1.0.4及以下，需要添加混淆规则：**
+````xml
+-keep class * extends android.support.v4.app.FragmentManager{ *; }
+````
+
 [历史版本介绍看这里](https://github.com/YoKeyword/Fragmentation/wiki/8%E3%80%81%E5%8E%86%E5%8F%B2%E7%89%88%E6%9C%AC%E4%BB%8B%E7%BB%8D)
