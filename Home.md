@@ -40,7 +40,9 @@
 * 通过`replaceFragment()`加载的Fragment生命周期可以正确触发了
 
 ### 5、注意事项：
-使用1.0后，在`onCreate()`,`onCreateView()`中加载Fragment的事务（比如`loadRootFragment()`），请迁移到`onViewCreated()`或者`onActivityCreated()`中, 对于Fragment中执行`start()`，如果你需要在`onCreateXX()`创建类生命周期内执行，请放到`enquequeAction()`里执行
+使用1.0后，Fragment中，在`onCreate()`,`onCreateView()`中加载Fragment的事务（比如`loadRootFragment()`），请迁移到`onViewCreated()`或者`onActivityCreated()`中
+
+> tip: 任何版本 ,Fragment中 ,如果你需要在`onCreateXX()`里执行`start()`,`pop()`，请放到`enquequeAction()`里执行
 
 ### 混淆： 
 **v1.0.4及以下，需要添加混淆规则：**
