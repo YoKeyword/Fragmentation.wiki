@@ -1,6 +1,14 @@
 ### Fragmentation在使用过程中有问题？
 欢迎发邮件或者提issue。
 
+# 新版本1.1有什么重要变化？
+### 1、特性
+* ExtraTransaction添加`setCustomAnimations()`，支持Animator，更自由控制转场动画！ 用法介绍[见这里](https://github.com/YoKeyword/Fragmentation/wiki/5.-%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF%EF%BC%8D-%E8%BD%AC%E5%9C%BA%E5%8A%A8%E7%94%BB#3-%E4%B8%BA%E5%90%AF%E5%8A%A8%E6%96%B9fragment%E5%92%8C%E7%9B%AE%E6%A0%87%E6%96%B9fragment-%E5%8D%95%E7%8B%AC%E8%AE%BE%E7%BD%AE%E8%BD%AC%E5%9C%BA%E5%8A%A8%E7%94%BB)
+* ExtraTransaction添加`startDontHideSelf()`，即`start()`时，不`hide`自身Fragment
+
+### 2、Fix
+Fix 在SupportFragment中同时`start`多个Fragments时，`onHiddenChanged()`不回调问题 [#473](https://github.com/YoKeyword/Fragmentation/issues/473)
+
 # 新版本1.0有什么重要变化？
 
 ### 1、特性
@@ -38,16 +46,5 @@
 * 兼容support-25.4.0
 
 * 通过`replaceFragment()`加载的Fragment生命周期可以正确触发了
-
-### 5、注意事项：
-`v1.0.0 - v1.0.8`，Fragment中，在`onCreate()`,`onCreateView()`中加载Fragment的事务（比如`loadRootFragment()`），请迁移到`onViewCreated()`或者`onActivityCreated()`中 （`v1.0.9`及以后的版本不用做此项调整）
-
-> tip: 任何版本 ,Fragment中 ,如果你需要在`onCreateXX()`里执行`start()`,`pop()`，请放到`enquequeAction()`里执行
-
-### 混淆： 
-**v1.0.4及以下，需要添加混淆规则：**
-````xml
--keep class * extends android.support.v4.app.FragmentManager{ *; }
-````
 
 [历史版本介绍看这里](https://github.com/YoKeyword/Fragmentation/wiki/8%E3%80%81%E5%8E%86%E5%8F%B2%E7%89%88%E6%9C%AC%E4%BB%8B%E7%BB%8D)
