@@ -6,6 +6,8 @@
 * ExtraTransaction添加`setCustomAnimations()`，支持Animator(需要support-26.0.0+)，更自由控制转场动画！ 用法介绍[见这里](https://github.com/YoKeyword/Fragmentation/wiki/5.-%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF%EF%BC%8D-%E8%BD%AC%E5%9C%BA%E5%8A%A8%E7%94%BB#3-%E4%B8%BA%E5%90%AF%E5%8A%A8%E6%96%B9fragment%E5%92%8C%E7%9B%AE%E6%A0%87%E6%96%B9fragment-%E5%8D%95%E7%8B%AC%E8%AE%BE%E7%BD%AE%E8%BD%AC%E5%9C%BA%E5%8A%A8%E7%94%BB)
 * ExtraTransaction添加`startDontHideSelf()`，即`start()`时，不`hide`自身Fragment
 
+* `onSupportVisible()`等生命周期调用顺序规范化：`onActivityCreated()` -> `onResume()` -> `onSupportVisible` -> `onLazyInitView()` => `onSupportInvisible()` -> `onPause()`
+
 ### 2、Fix
 Fix 在SupportFragment中同时`start`多个Fragments时，`onHiddenChanged()`不回调问题 [#473](https://github.com/YoKeyword/Fragmentation/issues/473)
 
