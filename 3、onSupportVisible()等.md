@@ -1,5 +1,7 @@
 ### onSupportVisible()， onSupportInvisible()
 
+`onSupportVisible()`等生命周期调用顺序：`onActivityCreated()` -> `onResume()` -> `onSupportVisible` -> `onLazyInitView()` => `onSupportInvisible()` -> `onPause()`
+
 ````java
 public class MyFragment extends SupportFragment{
     @Override
