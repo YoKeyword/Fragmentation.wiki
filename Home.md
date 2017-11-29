@@ -45,7 +45,7 @@ Fix 在SupportFragment中同时`start`多个Fragments时，`onHiddenChanged()`�
 
 ### 4、Fix:
 
-* 兼容support-25.4.0
+* 兼容support-27.0.+
 
 * 通过`replaceFragment()`加载的Fragment生命周期可以正确触发了
 
