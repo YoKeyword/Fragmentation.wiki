@@ -9,7 +9,9 @@
 * `onSupportVisible()`等生命周期调用顺序规范化：`onActivityCreated()` -> `onResume()` -> `onSupportVisible` -> `onLazyInitView()` => `onSupportInvisible()` -> `onPause()`
 
 ### 2、Fix
-Fix 在SupportFragment中同时`start`多个Fragments时，`onHiddenChanged()`不回调问题 [#473](https://github.com/YoKeyword/Fragmentation/issues/473)
+* Fix 在SupportFragment中同时`start`多个Fragments时，`onHiddenChanged()`不回调问题 [#473](https://github.com/YoKeyword/Fragmentation/issues/473)
+
+* 兼容support-27.0.+
 
 # 新版本1.0有什么重要变化？
 
@@ -44,8 +46,6 @@ Fix 在SupportFragment中同时`start`多个Fragments时，`onHiddenChanged()`�
 
 
 ### 4、Fix:
-
-* 兼容support-27.0.+
 
 * 通过`replaceFragment()`加载的Fragment生命周期可以正确触发了
 
