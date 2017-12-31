@@ -4,7 +4,7 @@
 * [API](https://github.com/YoKeyword/Fragmentation/wiki/2.-API)
 * How To Use
   * [onSupportVisible()等](https://github.com/YoKeyword/Fragmentation/wiki/3%E3%80%81onSupportVisible()%E7%AD%89)
-  * [防止动画卡顿、懒加载](https://github.com/YoKeyword/Fragmentation/wiki/4.--%E9%98%B2%E6%AD%A2%E5%8A%A8%E7%94%BB%E5%8D%A1%E9%A1%BF%E3%80%81%E6%87%92%E5%8A%A0%E8%BD%BD)
+  * [防止动画卡顿、懒加载](https://github.com/YoKeyword/Fragmentation/wiki/4.--%E6%87%92%E5%8A%A0%E8%BD%BD%E3%80%81%E4%BC%98%E5%8C%96Animation%E6%80%A7%E8%83%BD)
   * [使用场景－ 转场动画](https://github.com/YoKeyword/Fragmentation/wiki/5.-%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF%EF%BC%8D-%E8%BD%AC%E5%9C%BA%E5%8A%A8%E7%94%BB)
   * [使用场景－ Back键的事件传递机制](https://github.com/YoKeyword/Fragmentation/wiki/6.-%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF%EF%BC%8D-Back%E9%94%AE%E7%9A%84%E4%BA%8B%E4%BB%B6%E4%BC%A0%E9%80%92%E6%9C%BA%E5%88%B6)
   * [使用场景－ startForResult接收数据返回&启动模式start](https://github.com/YoKeyword/Fragmentation/wiki/7.-%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF%EF%BC%8D-startForResult%E6%8E%A5%E6%94%B6%E6%95%B0%E6%8D%AE%E8%BF%94%E5%9B%9E&%E5%90%AF%E5%8A%A8%E6%A8%A1%E5%BC%8Fstart)
