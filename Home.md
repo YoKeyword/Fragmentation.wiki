@@ -1,6 +1,19 @@
 ### Fragmentation在使用过程中有问题？
 欢迎发邮件或者提issue。
 
+# 新版本1.2有什么重要变化？
+### 1、特性
+* 新增队列机制，彻底解决Fragment多点触控、极端事务问题，提高稳定性 （ 同时新增`post(Runnable)`方法，可以让你的自定义任务入队）
+
+* 彻底解决`after onSaveInstanceState()`异常： 现在再也不会抛出该异常了
+
+### 2、优化
+* 优化`startForResult()`，现在不管任何情况都可以准确回调 调用方
+* 现在默认显示 栈视图悬浮球
+
+### 3、Fix
+* #683: `startForResultDontHideSelf()` not working
+
 # 新版本1.1有什么重要变化？
 ### 1、特性
 * ExtraTransaction添加`setCustomAnimations()`，支持Animator(需要support-26.0.0+)，更自由控制转场动画！ 用法介绍[见这里](https://github.com/YoKeyword/Fragmentation/wiki/5.-%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF%EF%BC%8D-%E8%BD%AC%E5%9C%BA%E5%8A%A8%E7%94%BB#3-%E4%B8%BA%E5%90%AF%E5%8A%A8%E6%96%B9fragment%E5%92%8C%E7%9B%AE%E6%A0%87%E6%96%B9fragment-%E5%8D%95%E7%8B%AC%E8%AE%BE%E7%BD%AE%E8%BD%AC%E5%9C%BA%E5%8A%A8%E7%94%BB)
