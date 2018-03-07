@@ -5,7 +5,7 @@
 ### 1、特性
 * 新增`startWithPopTo()`方法，（替代`popTo(fg,boolean,runnable()-> start())`新方法动画更自然，`popTo()`依然保留）
 
-* 增强出栈方法的健壮性
+* 增强出栈方法（`pop()`/`popTo()`）的健壮性
 
 ### 2、优化
 * 对于`start()`，添加简单的防抖动机制
